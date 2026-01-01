@@ -1,0 +1,62 @@
+//prisma/schema.prisma
+
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+/*
+  AccessLevel defines DASHBOARD & PERMISSION TIERS
+  NOT job titles.
+*/
+enum AccessLevel {
+  L1
+  L2
+  L3
+  // L4, L5 ... can be added later without refactor
+}
+
+model Organization {
+  id          String        @id @default(uuid())
+  name        String
+  email       String        @unique
+  password    String
+  accessLevel AccessLevel   @default(L1)
+  users       User[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model User {
+  id             String        @id @default(uuid())
+  email          String        @unique
+  password       String
+
+  /*
+    Access level controls dashboard & permissions
+    Example:
+    L2 → Manager dashboard
+    L3 → Agent dashboard
+  */
+  accessLevel    AccessLevel
+
+  /*
+    designation is HUMAN JOB TITLE
+    Examples:
+    CEO, CTO, Manager, Team Lead, Agent
+    This does NOT control permissions
+  */
+  designation    String
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}

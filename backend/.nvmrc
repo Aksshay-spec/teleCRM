@@ -1,0 +1,29 @@
+# ===============================
+# TeleCRM pnpm configuration
+# Node.js: v18.x
+# Package Manager: pnpm
+# ===============================
+
+# Use local node_modules for better compatibility
+node-linker=hoisted
+
+# Prevent optional dependency resolution issues (NestJS CLI fix)
+public-hoist-pattern[]=*
+
+# Keep pnpm strict but stable
+strict-peer-dependencies=false
+
+# Ensure consistent store resolution
+auto-install-peers=true
+
+# Faster installs
+prefer-offline=true
+
+# Prevent path-based virtual store conflicts
+virtual-store-dir=node_modules/.pnpm
+
+# Lock engine versions but do not hard-fail
+engine-strict=false
+
+# Avoid permission issues on Windows
+unsafe-perm=true
